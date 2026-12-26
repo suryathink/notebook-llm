@@ -1,4 +1,4 @@
-import { YoutubeTranscript } from "youtube-transcript";
+import { YoutubeTranscript } from "youtube-transcript"; // helps us with fetching youtube transcripts
 import { ValidationError } from "../types/app-error.js";
 
 export async function fetchYoutubeTranscript(url: string) {
