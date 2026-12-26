@@ -39,7 +39,7 @@ export function createSourceRecord(data: CreateSourceData) {
             content: data.content ?? null,
             url: data.url ?? null,
             status: data.status ?? "PENDING",
-            metadata: data.metadata,
+            ...(data.metadata !== undefined && { metadata: data.metadata }),
         },
         select: sourceSelect,
     });

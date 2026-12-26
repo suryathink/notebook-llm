@@ -27,6 +27,7 @@
     "express": "^5.2.1",
     "firecrawl": "^4.52.0",
     "inngest": "^4.15.0",
+    "log4js": "^6.9.1",
     "mem0ai": "^3.1.5",
     "multer": "^2.5.0",
     "openai": "^7.4.0",

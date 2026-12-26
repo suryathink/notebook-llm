@@ -1,4 +1,5 @@
 import prisma from "../lib/db.js";
+import { omitUndefined } from "../utils/omit-undefined.js";
 import type {
     CreateWorkspaceInput,
     UpdateWorkspaceInput,
@@ -49,7 +50,7 @@ export function createWorkspaceRecord(
     return prisma.workspace.create({
         data: {
             userId,
-            ...data,
+            ...omitUndefined(data),
         },
         select: workspaceSelect,
     });
@@ -61,7 +62,7 @@ export function updateWorkspaceRecord(
 ) {
     return prisma.workspace.update({
         where: { id: workspaceId },
-        data,
+        data: omitUndefined(data),
         select: workspaceSelect,
     });
 }

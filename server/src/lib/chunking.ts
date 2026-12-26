@@ -127,7 +127,7 @@ export function chunkText(
     return parts.map((content, index) => ({
         index,
         content,
-        metadata: options.metadata,
+        ...(options.metadata !== undefined && { metadata: options.metadata }),
     }));
 }
 
@@ -157,8 +157,8 @@ export function chunkPages(
     const chunks: TextChunk[] = [];
     let index = 0;
 
-    for (let pageIndex = 0; pageIndex < pages.length; pageIndex++) {
-        const pageText = pages[pageIndex].trim();
+    for (const [pageIndex, page] of pages.entries()) {
+        const pageText = page.trim();
         if (!pageText) {
             continue;
         }
@@ -169,11 +169,7 @@ export function chunkPages(
         });
 
         for (const chunk of pageChunks) {
-            chunks.push({
-                index,
-                content: chunk.content,
-                metadata: chunk.metadata,
-            });
+            chunks.push({ ...chunk, index });
             index += 1;
         }
     }

@@ -56,7 +56,7 @@ export async function deleteWorkspaceForUser(
     // try {
     //     await deleteWorkspaceVectors(workspaceId);
     // } catch (error) {
-    //     console.error("Failed to delete Pinecone namespace:", error);
+    //     logger.error("Failed to delete Pinecone namespace:", error);
     // }
 
     await deleteWorkspaceRecord(workspaceId);

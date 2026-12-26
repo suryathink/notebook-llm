@@ -3,12 +3,13 @@ import cors from "cors";
 import "dotenv/config";
 import { toNodeHandler } from "better-auth/node";
 import { auth } from "./lib/auth.js";
+import { logger } from "./lib/logger.js";
 import { registerRoutes } from "./routes/index.js";
 import { errorHandler } from "./middleware/error-handler.middleware.js";
 
 const app = express()
 const PORT = process.env.PORT;
-const clientUrl = process.env.CLIENT_URL ?? "http://localhost:3001";
+const clientUrl = process.env.CLIENT_URL
 
 
 app.use(
@@ -31,5 +32,5 @@ registerRoutes(app);
 app.use(errorHandler);
 
 app.listen(PORT,()=>{
-    console.log(`Server is running on port ${PORT}`)
+    logger.info(`Server is running on port ${PORT}`);
 });
