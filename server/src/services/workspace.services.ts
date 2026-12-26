@@ -1,63 +1,63 @@
-// import { deleteWorkspaceVectors } from "../lib/pinecone.js";
+import { logger } from "../lib/logger.js";
+import { deleteWorkspaceVectors } from "../lib/pinecone.js";
 import {
-    createWorkspaceRecord,
-    deleteWorkspaceRecord,
-    findWorkspaceByIdAndUserId,
-    findWorkspacesByUserId,
-    updateWorkspaceRecord,
-    type WorkspaceRecord,
+  createWorkspaceRecord,
+  deleteWorkspaceRecord,
+  findWorkspaceByIdAndUserId,
+  findWorkspacesByUserId,
+  updateWorkspaceRecord,
+  type WorkspaceRecord,
 } from "../repository/workspace.repository.js";
 import { NotFoundError } from "../types/app-error.js";
-import type { CreateWorkspaceInput, UpdateWorkspaceInput } from "../validators/workspace.validator.js";
-
+import type {
+  CreateWorkspaceInput,
+  UpdateWorkspaceInput,
+} from "../validators/workspace.validator.js";
 
 export function listWorkspacesByUser(userId: string) {
-    return findWorkspacesByUserId(userId);
+  return findWorkspacesByUserId(userId);
 }
-
 
 export async function getWorkspaceByIdForUser(
-    workspaceId: string,
-    userId: string,
+  workspaceId: string,
+  userId: string,
 ): Promise<WorkspaceRecord> {
-    const workspace = await findWorkspaceByIdAndUserId(workspaceId, userId);
+  const workspace = await findWorkspaceByIdAndUserId(workspaceId, userId);
 
-    if (!workspace) {
-        throw new NotFoundError("Workspace not found");
-    }
+  if (!workspace) {
+    throw new NotFoundError("Workspace not found");
+  }
 
-    return workspace;
+  return workspace;
 }
-
 
 export function createWorkspaceForUser(
-    userId: string,
-    input: CreateWorkspaceInput,
+  userId: string,
+  input: CreateWorkspaceInput,
 ) {
-    return createWorkspaceRecord(userId, input);
+  return createWorkspaceRecord(userId, input);
 }
 
-
 export async function updateWorkspaceForUser(
-    workspaceId: string,
-    userId: string,
-    input: UpdateWorkspaceInput,
+  workspaceId: string,
+  userId: string,
+  input: UpdateWorkspaceInput,
 ) {
-    await getWorkspaceByIdForUser(workspaceId, userId);
-    return updateWorkspaceRecord(workspaceId, input);
+  await getWorkspaceByIdForUser(workspaceId, userId);
+  return updateWorkspaceRecord(workspaceId, input);
 }
 
 export async function deleteWorkspaceForUser(
-    workspaceId: string,
-    userId: string,
+  workspaceId: string,
+  userId: string,
 ) {
-    await getWorkspaceByIdForUser(workspaceId, userId);
+  await getWorkspaceByIdForUser(workspaceId, userId);
 
-    // try {
-    //     await deleteWorkspaceVectors(workspaceId);
-    // } catch (error) {
-    //     logger.error("Failed to delete Pinecone namespace:", error);
-    // }
+  try {
+    await deleteWorkspaceVectors(workspaceId);
+  } catch (error) {
+    logger.error("Failed to delete Pinecone namespace:", error);
+  }
 
-    await deleteWorkspaceRecord(workspaceId);
+  await deleteWorkspaceRecord(workspaceId);
 }
